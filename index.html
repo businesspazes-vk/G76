@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,89 +6,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quick Profile</title>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        * {
             margin: 0;
             padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background-color: #f3f4f6;
-            cursor: pointer;
             overflow-x: hidden;
         }
 
-        /* Backdrop Blur */
-        .backdrop {
-            display: none;
+        /* Welcome Sliding Overlay (From your new feature code) */
+        .overlay {
             position: fixed;
-            top: 0;
+            top: -100%;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            z-index: 10;
-        }
-
-        /* Bottom Pop-up */
-        .popup {
-            position: fixed;
-            bottom: -100%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 380px;
-            background: #ffffff;
-            padding: 24px 20px;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: top 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+            padding: 20px;
             text-align: center;
-            z-index: 20;
-            transition: bottom 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-            cursor: default;
         }
 
-        .popup.active {
-            bottom: 24px;
+        .overlay.active {
+            top: 0;
         }
 
-        .popup h3 { 
-            margin: 0 0 8px 0; 
-            font-size: 20px; 
-            color: #111111; 
+        .icon-box {
+            width: 84px;
+            height: 84px;
+            background: linear-gradient(135deg, #007AFF 0%, #6366f1 100%);
+            color: white;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 24px rgba(0, 122, 255, 0.3);
         }
 
-        .popup p { 
-            margin: 0 0 18px 0; 
-            font-size: 14px; 
-            color: #666666; 
+        .overlay h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #1c1c1e;
+            font-weight: 700;
         }
-        
+
+        .overlay p {
+            color: #8e8e93;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
         .open-btn {
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-            color: #ffffff;
+            background: #007AFF;
+            color: white;
             border: none;
-            padding: 14px 28px;
-            border-radius: 14px;
+            padding: 14px 48px;
+            border-radius: 999px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            display: inline-block;
-            width: 85%;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
-            transition: transform 0.2s;
+            box-shadow: 0 6px 18px rgba(0, 122, 255, 0.35);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .open-btn:hover {
+            background: #0066d6;
         }
 
         .open-btn:active {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         /* Main Profile Interface Page */
         .profile-interface {
-            display: none;
             width: 90%;
             max-width: 400px;
             background: #ffffff;
@@ -95,21 +104,8 @@
             padding: 32px 24px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             text-align: center;
-            cursor: default;
-            animation: fadeInUp 0.4s ease forwards;
             position: relative;
             z-index: 5;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         /* Logo Circle */
@@ -203,13 +199,13 @@
             fill: currentColor;
         }
 
-        /* QR Spin Overlay (For QR Scan Mode) */
+        /* QR Spin Overlay (For ?mode=qr) */
         .qr-overlay {
             display: none;
             position: fixed;
             inset: 0;
             background: #f3f4f6;
-            z-index: 30;
+            z-index: 1100;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -268,20 +264,17 @@
 </head>
 <body>
 
-    <!-- Backdrop for NFC Tap Pop-up -->
-    <div class="backdrop" id="backdrop"></div>
-
-    <!-- Bottom Pop-up (NFC Tap Mode) -->
-    <div class="popup" id="popup">
-        <h3>Quick Profile</h3>
+    <!-- Fullscreen Sliding Pop-up Overlay -->
+    <div class="overlay active" id="welcomeOverlay">
+        <div class="icon-box">P</div>
+        <h1>Quick Profile</h1>
         <p>Tap Open to view social media links</p>
-        <button class="open-btn" onclick="openProfilePage()">Open</button>
+        <button class="open-btn" id="openBtn">Open</button>
     </div>
 
-    <!-- QR Spin Animation Overlay (QR Scan Mode) -->
+    <!-- QR Spin Animation Overlay (For ?mode=qr) -->
     <div class="qr-overlay" id="qrOverlay">
         <div class="qr-spinner-box">
-            <!-- QR Code Icon -->
             <svg viewBox="0 0 24 24">
                 <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 0h2v2h-2v-2zm3 3h3v5h-3v-5zm-3 2h2v3h-2v-3zm-2-2h2v2h-2v-2z"/>
             </svg>
@@ -331,60 +324,32 @@
     </div>
 
     <script>
-        const popup = document.getElementById('popup');
-        const backdrop = document.getElementById('backdrop');
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        const openBtn = document.getElementById('openBtn');
         const qrOverlay = document.getElementById('qrOverlay');
-        const profileInterface = document.getElementById('profileInterface');
 
-        // 1. NFC Tap Mode: Shows bottom pop-up, opens profile on clicking "Open"
-        function startTapMode() {
-            profileInterface.style.display = 'none';
-            qrOverlay.style.display = 'none';
-            backdrop.style.display = 'block';
-            setTimeout(() => {
-                popup.classList.add('active');
-            }, 50);
-        }
+        // Slide overlay up when clicking Open
+        openBtn.addEventListener('click', function() {
+            welcomeOverlay.classList.remove('active');
+            welcomeOverlay.style.top = '-100%';
+        });
 
-        function openProfilePage() {
-            popup.classList.remove('active');
-            backdrop.style.display = 'none';
-            profileInterface.style.display = 'block';
-        }
-
-        // 2. QR Scan Mode: Spins QR code round and opens profile automatically
-        function startQrMode() {
-            popup.classList.remove('active');
-            backdrop.style.display = 'none';
-            profileInterface.style.display = 'none';
-            qrOverlay.style.display = 'flex';
-
-            // Restart CSS animation cleanly
-            const spinner = qrOverlay.querySelector('.qr-spinner-box');
-            spinner.style.animation = 'none';
-            spinner.offsetHeight; // trigger reflow
-            spinner.style.animation = null;
-
-            setTimeout(() => {
-                qrOverlay.style.display = 'none';
-                profileInterface.style.display = 'block';
-            }, 1350);
-        }
-
-        // Automatically detect URL parameter on page load
+        // Handle QR Scan mode (?mode=qr) vs Default Sliding Overlay mode
         window.onload = function() {
             const urlParams = new URLSearchParams(window.location.search);
             const mode = urlParams.get('mode');
 
             if (mode === 'qr') {
-                // If URL has ?mode=qr (from QR code)
-                startQrMode();
-            } else {
-                // Default / NFC Tap link
-                startTapMode();
+                welcomeOverlay.style.display = 'none';
+                qrOverlay.style.display = 'flex';
+
+                setTimeout(() => {
+                    qrOverlay.style.display = 'none';
+                }, 1350);
             }
         };
     </script>
 
 </body>
 </html>
+```
