@@ -124,21 +124,43 @@
 
     <!-- Main White Background Welcome Screen -->
     <div id="welcomeScreen" class="fixed inset-0 z-20 bg-white text-black flex flex-col justify-center items-center px-6">
-        <p id="welcomeText" class="text-xl sm:text-2xl font-medium text-neutral-600 tracking-wide mb-2 animate-pop-up">Welcome to</p>
-        <h1 id="welcomeShopTitle" class="text-4xl sm:text-6xl font-bold text-black tracking-tight text-center animate-shop-reveal">Karthik's Shop</h1>
+        <p id="welcomeText" class="text-xl sm:text-2xl font-medium text-neutral-600 tracking-wide mb-2 animate-pop-up"></p>
+        <h1 id="welcomeShopTitle" class="text-4xl sm:text-6xl font-bold text-black tracking-tight text-center animate-shop-reveal"></h1>
     </div>
 
     <script>
-        // Redirect target URL and delay (in milliseconds)
-        const TARGET_URL = "https://search.google.com/local/writereview?placeid=ChIJ15YFWNVLsTsRj-iAJz9rBMo";
-        const REDIRECT_DELAY_MS = 3000;
+        // ==========================================
+        // IKKADA ANNI SETTINGS OKATE CHOTA MARUCHUKONDI
+        // ==========================================
+        const CONFIG = {
+            welcomeText: "Welcome to",                 // Paina kanipinche text
+            shopName: "Amigos",                        // Kinda kanipinche shop peru
+            targetUrl: "https://search.google.com/local/writereview?placeid=ChIJ15YFWNVLsTsRj-iAJz9rBMo",  // Redirect avvalsina mee asalaina link
+            welcomeAnimDuration: "0.7s",               // "Welcome to" pop-up animation speed
+            shopAnimDuration: "0.8s",                  // "Amigos" animation speed
+            shopAnimDelay: "0.35s",                    // "Amigos" entha sepati tarvata raavali
+            redirectDelayMs: 4500                      // Entha sepati tarvata redirect avvali (4500 = 4.5 seconds)
+        };
 
         window.onload = function() {
+            const welcomeEl = document.getElementById("welcomeText");
+            const shopEl = document.getElementById("welcomeShopTitle");
+
+            // Text apply cheyatam
+            welcomeEl.textContent = CONFIG.welcomeText;
+            shopEl.textContent = CONFIG.shopName;
+
+            // CSS Animation timings apply cheyatam
+            welcomeEl.style.animationDuration = CONFIG.welcomeAnimDuration;
+            shopEl.style.animationDuration = CONFIG.shopAnimDuration;
+            shopEl.style.animationDelay = CONFIG.shopAnimDelay;
+
+            // JavaScript Redirect timer
             setTimeout(function() {
-                if (TARGET_URL && TARGET_URL !== "https://YOUR_TARGET_URL.com") {
-                    window.location.href = TARGET_URL;
+                if (CONFIG.targetUrl && CONFIG.targetUrl !== "https://YOUR_TARGET_URL.com") {
+                    window.location.href = CONFIG.targetUrl;
                 }
-            }, REDIRECT_DELAY_MS);
+            }, CONFIG.redirectDelayMs);
         };
     </script>
 </body>
