@@ -1,8 +1,145 @@
 <!DOCTYPE html>
-<html>
+<html lang="te">
 <head>
-<meta http-equiv="refresh" content="0; url='https://search.google.com/local/writereview?placeid=ChIJ15YFWNVLsTsRj-iAJz9rBMo'">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Splash Screen Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Telugu for crisp rendering -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Telugu', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        /* Original Shop Name Gradient & Animation */
+        .shop-name {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fad0c4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            padding: 0 20px;
+            line-height: 1.3;
+        }
+
+        .animate-shop-name {
+            opacity: 0;
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+
+        .subtitle {
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            color: #a0a0b0;
+            margin-top: 12px;
+            text-align: center;
+            padding: 0 16px;
+        }
+
+        .animate-subtitle {
+            opacity: 0;
+            animation: fadeIn 1s ease-in 0.8s forwards;
+        }
+
+        /* Original Loading Bar */
+        .loader-container {
+            width: 240px;
+            max-width: 80vw;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin-top: 32px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .loader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+            border-radius: 10px;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes load {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes popUp {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(24px);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.06) translateY(-4px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-pop-up {
+            opacity: 0;
+            animation: popUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .animate-shop-reveal {
+            opacity: 0;
+            animation: fadeInScale 0.8s ease-out 0.35s forwards;
+        }
+
+        /* Smooth modal/panel transitions */
+        .glass-panel {
+            background: rgba(22, 33, 62, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen w-full relative flex flex-col justify-center items-center select-none">
+
+    <!-- Main White Background Welcome Screen -->
+    <div id="welcomeScreen" class="fixed inset-0 z-20 bg-white text-black flex flex-col justify-center items-center px-6">
+        <p id="welcomeText" class="text-xl sm:text-2xl font-medium text-neutral-600 tracking-wide mb-2 animate-pop-up">Welcome to</p>
+        <h1 id="welcomeShopTitle" class="text-4xl sm:text-6xl font-bold text-black tracking-tight text-center animate-shop-reveal">Karthik's Shop</h1>
+    </div>
+
+    <script>
+        // Redirect target URL and delay (in milliseconds)
+        const TARGET_URL = "https://search.google.com/local/writereview?placeid=ChIJ15YFWNVLsTsRj-iAJz9rBMo";
+        const REDIRECT_DELAY_MS = 3000;
+
+        window.onload = function() {
+            setTimeout(function() {
+                if (TARGET_URL && TARGET_URL !== "https://YOUR_TARGET_URL.com") {
+                    window.location.href = TARGET_URL;
+                }
+            }, REDIRECT_DELAY_MS);
+        };
+    </script>
 </body>
 </html>
